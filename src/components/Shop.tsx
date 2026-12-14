@@ -6,9 +6,9 @@ const STORE = "https://sunkabhanu.gumroad.com";
 // [name, description, photo crop position]
 const LOOKS: [string, string, string][] = [
   ["Kuro", "Strong, deep black and white", "center"],
-  ["Tideglow", "High contrast, teal shadows, cream highlights", "bottom"],
-  ["Perfecto", "Clean, natural colour with an aesthetic touch", "bottom"],
-  ["Ricordo", "Faded and bright, like an old memory, with bold reds", "bottom"],
+  ["Tideglow", "High contrast, teal shadows, cream highlights", "50% 62%"],
+  ["Perfecto", "Clean, natural colour with an aesthetic touch", "50% 62%"],
+  ["Ricordo", "Faded and bright, like an old memory, with bold reds", "50% 62%"],
   ["Bella", "Soft and natural, with richer pinks", "center"],
 ];
 
