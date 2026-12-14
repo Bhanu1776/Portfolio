@@ -53,7 +53,7 @@ const Shop = () => {
             className={i === active ? "panel on" : "panel"}
             onClick={() => setActive(i)}
           >
-            <img src={`/presets/${name.toLowerCase()}.jpg`} alt={`Photo graded with ${name}`} loading="lazy" />
+            <img src={`/presets/${name.toLowerCase()}.jpg`} alt={`Graded with ${name}`} loading="lazy" />
             <span className="tab">{name}</span>
             <span className="cap">
               <span className="name">{name}</span>
