@@ -3,12 +3,13 @@ import styled from "styled-components";
 
 const STORE = "https://sunkabhanu.gumroad.com";
 
-const LOOKS: [string, string][] = [
-  ["Bella", "Soft and natural, with richer pinks"],
-  ["Kuro", "Strong, deep black and white"],
-  ["Perfecto", "Clean, natural colour with an aesthetic touch"],
-  ["Ricordo", "Faded and bright, like an old memory, with bold reds"],
-  ["Tideglow", "High contrast, teal shadows, cream highlights"],
+// [name, description, photo crop position]
+const LOOKS: [string, string, string][] = [
+  ["Kuro", "Strong, deep black and white", "center"],
+  ["Tideglow", "High contrast, teal shadows, cream highlights", "bottom"],
+  ["Perfecto", "Clean, natural colour with an aesthetic touch", "bottom"],
+  ["Ricordo", "Faded and bright, like an old memory, with bold reds", "bottom"],
+  ["Bella", "Soft and natural, with richer pinks", "center"],
 ];
 
 // Rupees for visitors in India, dollars for everyone else.
@@ -44,7 +45,7 @@ const Shop = () => {
       </header>
 
       <div className="strip" role="tablist" aria-label="LUT looks" {...aos(0)}>
-        {LOOKS.map(([name, desc], i) => (
+        {LOOKS.map(([name, desc, pos], i) => (
           <button
             key={name}
             type="button"
@@ -53,7 +54,12 @@ const Shop = () => {
             className={i === active ? "panel on" : "panel"}
             onClick={() => setActive(i)}
           >
-            <img src={`/presets/${name.toLowerCase()}.jpg`} alt={`Graded with ${name}`} loading="lazy" />
+            <img
+              src={`/presets/${name.toLowerCase()}.jpg`}
+              alt={`Graded with ${name}`}
+              style={{ objectPosition: pos }}
+              loading="lazy"
+            />
             <span className="tab">{name}</span>
             <span className="cap">
               <span className="name">{name}</span>
