@@ -6,7 +6,7 @@ const STORE = "https://sunkabhanu.gumroad.com";
 // [name, description, photo crop position]
 const LOOKS: [string, string, string][] = [
   ["Kuro", "Strong, deep black and white", "center"],
-  ["Tideglow", "High contrast, teal shadows, cream highlights", "50% 62%"],
+  ["Tideglow", "High contrast, teal shadows, cream highlights", "50% 71%"],
   ["Perfecto", "Clean, natural colour with an aesthetic touch", "50% 62%"],
   ["Ricordo", "Faded and bright, like an old memory, with bold reds", "50% 62%"],
   ["Bella", "Soft and natural, with richer pinks", "center"],
@@ -21,7 +21,7 @@ const PRICE = IN_INDIA
 
 const Shop = () => {
   // A click only opens a look wide. Buying happens on the two tickets.
-  const [active, setActive] = useState(2);
+  const [active, setActive] = useState(0);
   // Auto-advance every 4s until the visitor clicks a look; never with reduced motion.
   const [auto, setAuto] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
