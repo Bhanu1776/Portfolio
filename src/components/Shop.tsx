@@ -1,20 +1,22 @@
-import { useRef } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 
 const STORE = "https://sunkabhanu.gumroad.com";
-const LOOKS = ["Perfecto", "Kuro", "Tideglow", "Ricordo", "Bella"];
+const COVER = "https://public-files.gumroad.com/4gvp1nwiuk6c88izjhz67b1mptjp";
+
+// Same left-to-right order as the strips on the cover image.
+const LOOKS: [string, string][] = [
+  ["Bella", "Soft and natural, with richer pinks"],
+  ["Kuro", "Strong, deep black and white"],
+  ["Perfecto", "Clean, natural colour with an aesthetic touch"],
+  ["Ricordo", "Faded and bright, like an old memory, with bold reds"],
+  ["Tideglow", "High contrast, teal shadows, cream highlights"],
+];
 
 const Shop = () => {
-  const grid = useRef<HTMLDivElement>(null);
-
-  // Cursor spotlight, same as About and Blog.
-  const onPointerMove = (e: React.PointerEvent) => {
-    for (const tile of Array.from(grid.current?.children ?? []) as HTMLElement[]) {
-      const r = tile.getBoundingClientRect();
-      tile.style.setProperty("--x", `${e.clientX - r.left}px`);
-      tile.style.setProperty("--y", `${e.clientY - r.top}px`);
-    }
-  };
+  // Hover (desktop) or tap (phone) only selects a look. Buying happens on the two buttons.
+  const [active, setActive] = useState(2);
+  const [name, desc] = LOOKS[active];
 
   const aos = (i: number) => ({
     "data-aos": "fade-up",
@@ -33,60 +35,52 @@ const Shop = () => {
           Presets<span className="text-teal-500 dark:text-teal-400">.</span>
         </h2>
         <p className="hidden tablet:block text-[1.6rem] text-slate-500 dark:text-slate-400">
-          I shoot photos too. These are the looks I grade them with.
+          I shoot photos too. Pick a look to see how it grades.
         </p>
       </header>
 
-      <Grid ref={grid} onPointerMove={onPointerMove}>
-        <a className="tile feat" href={`${STORE}/l/everything-pack`} target="_blank" rel="noreferrer" {...aos(0)}>
-          <img
-            className="cover"
-            src="https://public-files.gumroad.com/4gvp1nwiuk6c88izjhz67b1mptjp"
-            alt="Everything Pack cover: five photos, one per LUT"
-            loading="lazy"
-          />
-          <div className="body">
-            <span className="badge">Best value</span>
-            <h3 className="font-headings">Everything Pack</h3>
-            <p className="ex">Five looks, one pack. All 5 cost less than 2 Perfectos.</p>
-            <ul className="looks">
-              {LOOKS.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-            <div className="foot">
-              <span className="meta">
-                <b>₹1,799</b> · 5 LUTs (.cube)
-              </span>
-              <span className="cta">Get the pack →</span>
-            </div>
-          </div>
-        </a>
+      <div className="viewer" style={{ backgroundImage: `url(${COVER})` }} {...aos(0)}>
+        <div className="cols" role="tablist" aria-label="LUT looks">
+          {LOOKS.map(([n], i) => (
+            <button
+              key={n}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-label={n}
+              className={i === active ? "on" : undefined}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              onClick={() => setActive(i)}
+            />
+          ))}
+        </div>
+      </div>
 
-        <a className="tile side" href={`${STORE}/l/perfecto`} target="_blank" rel="noreferrer" {...aos(1)}>
-          <img
-            className="cover"
-            src="https://public-files.gumroad.com/r6jri6b0sn4a7xq52lyeqdg73pbm"
-            alt="Perfecto LUT cover: graded snowy mountains"
-            loading="lazy"
-          />
-          <div className="body">
-            <h3 className="font-headings">Perfecto</h3>
-            <p className="ex">
-              The signature look. Clean, natural colour for golden hours, café tables and city walks.
-            </p>
-            <div className="foot">
-              <span className="meta">
-                <b>₹999</b> · 1 LUT (.cube)
-              </span>
-              <span className="cta">Get it →</span>
-            </div>
+      <div className="look" aria-live="polite" {...aos(1)}>
+        <span className="name">{name}</span>
+        <span className="desc">{desc}</span>
+      </div>
+
+      <div className="tickets" {...aos(2)}>
+        <a className="tk" href={`${STORE}/l/perfecto`} target="_blank" rel="noreferrer">
+          <div>
+            <span className="price">₹999</span>
+            <small>Perfecto only · 1 LUT</small>
           </div>
+          <span className="btn">Get it</span>
         </a>
-      </Grid>
+        <a className="tk best" href={`${STORE}/l/everything-pack`} target="_blank" rel="noreferrer">
+          <div>
+            <span className="price">₹1,799</span>
+            <small>All 5 looks · less than 2 Perfectos</small>
+          </div>
+          <span className="btn">Get the pack →</span>
+        </a>
+      </div>
 
       <p className="note">
-        Works on iPhone, Android and desktop photo editors. Guide included. Instant download via{" "}
+        .cube files with a guide for iPhone, Android and photo editors. Instant download via{" "}
         <a className="ink" href={STORE} target="_blank" rel="noreferrer">
           Gumroad
         </a>
@@ -98,6 +92,130 @@ const Shop = () => {
 
 const Section = styled.section`
   padding: 4rem 0 8rem;
+
+  /* Look explorer: the pack cover, split into its 5 strips */
+  .viewer {
+    position: relative;
+    aspect-ratio: 1005 / 565;
+    border-radius: 2.4rem;
+    overflow: hidden;
+    background: center / cover no-repeat;
+  }
+  .cols {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .cols button {
+    cursor: pointer;
+    transition: background 0.25s, box-shadow 0.25s;
+  }
+  .viewer:hover .cols button {
+    background: rgba(5, 8, 15, 0.62);
+  }
+  .viewer .cols button.on {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px #2dd4bf;
+  }
+  .cols button:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px #2dd4bf;
+  }
+
+  .look {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 2rem 0.4rem 2.4rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .dark & .look {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .name {
+    font: italic 400 3.6rem/1 Georgia, "Times New Roman", serif;
+    color: #0f172a;
+  }
+  .dark & .name {
+    color: #f8fafc;
+  }
+  .desc {
+    max-width: 60%;
+    text-align: right;
+    font-size: 1.6rem;
+    color: #64748b;
+  }
+  .dark & .desc {
+    color: #94a3b8;
+  }
+
+  /* Buy tickets */
+  .tickets {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+  }
+  .tk {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 2rem 2.4rem;
+    border-radius: 1.8rem;
+    border: 1px dashed #cbd5e1;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .dark & .tk {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .tk.best,
+  .dark & .tk.best {
+    border: 1px solid #14b8a6;
+    background: rgba(45, 212, 191, 0.07);
+  }
+  .tk:hover {
+    border-color: #14b8a6;
+    transform: translateY(-2px);
+  }
+  .price {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #0f172a;
+  }
+  .dark & .price {
+    color: #f8fafc;
+  }
+  .tk small {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 1.3rem;
+    color: #64748b;
+  }
+  .dark & .tk small {
+    color: #94a3b8;
+  }
+  .btn {
+    padding: 0.9rem 1.6rem;
+    border-radius: 99px;
+    border: 1px solid #14b8a6;
+    font-size: 1.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #0d9488;
+  }
+  .dark & .btn {
+    color: #2dd4bf;
+  }
+  .best .btn,
+  .dark & .best .btn {
+    background: #2dd4bf;
+    border-color: #2dd4bf;
+    color: #0b1121;
+  }
 
   .note {
     margin-top: 1.6rem;
@@ -119,169 +237,29 @@ const Section = styled.section`
   .ink:hover {
     color: #14b8a6;
   }
-`;
 
-const Grid = styled.div`
-  display: grid;
-  gap: 1.6rem;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-
-  .tile {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    border-radius: 2.4rem;
-    border: 1px solid #e2e8f0;
-    background: #fff;
-    transition: border-color 0.3s;
-  }
-  .dark & .tile {
-    border-color: rgba(255, 255, 255, 0.07);
-    background: #111827;
-  }
-  .tile:hover {
-    border-color: rgba(45, 212, 191, 0.35);
-  }
-  /* Cursor spotlight */
-  .tile::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.3s;
-    background: radial-gradient(
-      420px circle at var(--x, 50%) var(--y, 50%),
-      rgba(45, 212, 191, 0.12),
-      transparent 45%
-    );
-  }
-  &:hover .tile::before {
-    opacity: 1;
-  }
-  .feat {
-    grid-column: span 3;
-  }
-  .side {
-    grid-column: span 2;
-  }
-
-  .cover {
-    display: block;
-    width: calc(100% - 3.2rem);
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    margin: 1.6rem 1.6rem 0;
-    border-radius: 1.6rem;
-    transition: transform 0.5s;
-  }
-  .tile:hover .cover {
-    transform: scale(1.015);
-  }
-
-  .body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 2.4rem 2.8rem 2.8rem;
-  }
-  h3 {
-    font-size: 2.8rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: #0f172a;
-    transition: color 0.2s;
-  }
-  .dark & h3 {
-    color: #f1f5f9;
-  }
-  .tile:hover h3 {
-    color: #14b8a6;
-  }
-  .badge {
-    padding: 0.3rem 1rem;
-    border-radius: 99px;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #0f766e;
-    background: rgba(45, 212, 191, 0.15);
-  }
-  .dark & .badge {
-    color: #5eead4;
-  }
-  .ex,
-  .meta {
-    color: #64748b;
-  }
-  .dark & .ex,
-  .dark & .meta {
-    color: #94a3b8;
-  }
-  .ex {
-    max-width: 52ch;
-    font-size: 1.6rem;
-  }
-  .looks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-  }
-  .looks li {
-    padding: 0.4rem 1.2rem;
-    border-radius: 99px;
-    border: 1px solid #e2e8f0;
-    font-size: 1.3rem;
-    color: #475569;
-  }
-  .dark & .looks li {
-    border-color: rgba(255, 255, 255, 0.1);
-    color: #cbd5e1;
-  }
-  .foot {
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.6rem;
-    margin-top: auto;
-    padding-top: 0.8rem;
-  }
-  .meta {
-    font-size: 1.4rem;
-  }
-  .meta b {
-    font-size: 1.8rem;
-    color: #0f172a;
-  }
-  .dark & .meta b {
-    color: #f1f5f9;
-  }
-  .cta {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #14b8a6;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 860px) {
-    grid-template-columns: minmax(0, 1fr);
-    .feat,
-    .side {
-      grid-column: auto;
-    }
-  }
   @media (max-width: 640px) {
-    h3 {
-      font-size: 2.4rem;
+    .viewer {
+      border-radius: 1.6rem;
+    }
+    .look {
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .name {
+      font-size: 3rem;
+    }
+    .desc {
+      max-width: none;
+      text-align: left;
+    }
+    .tickets {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cover {
+    .cols button,
+    .tk {
       transition: none;
     }
   }
