@@ -2,9 +2,7 @@ import { useState } from "react";
 import styled from "styled-components";
 
 const STORE = "https://sunkabhanu.gumroad.com";
-const COVER = "https://public-files.gumroad.com/4gvp1nwiuk6c88izjhz67b1mptjp";
 
-// Same left-to-right order as the strips on the cover image.
 const LOOKS: [string, string][] = [
   ["Bella", "Soft and natural, with richer pinks"],
   ["Kuro", "Strong, deep black and white"],
@@ -13,10 +11,16 @@ const LOOKS: [string, string][] = [
   ["Tideglow", "High contrast, teal shadows, cream highlights"],
 ];
 
+// Rupees for visitors in India, dollars for everyone else.
+// ponytail: timezone guess, no geo-IP; a VPN or travel shows the other currency.
+const IN_INDIA = /Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+const PRICE = IN_INDIA
+  ? { one: "₹999", pack: "₹1,799", perLook: "₹360" }
+  : { one: "$10", pack: "$20", perLook: "$4" };
+
 const Shop = () => {
-  // Hover (desktop) or tap (phone) only selects a look. Buying happens on the two buttons.
+  // A click only opens a look wide. Buying happens on the two tickets.
   const [active, setActive] = useState(2);
-  const [name, desc] = LOOKS[active];
 
   const aos = (i: number) => ({
     "data-aos": "fade-up",
@@ -35,45 +39,42 @@ const Shop = () => {
           Presets<span className="text-teal-500 dark:text-teal-400">.</span>
         </h2>
         <p className="hidden tablet:block text-[1.6rem] text-slate-500 dark:text-slate-400">
-          I shoot photos too. Pick a look to see how it grades.
+          I shoot photos too. Click a look to open it.
         </p>
       </header>
 
-      <div className="viewer" style={{ backgroundImage: `url(${COVER})` }} {...aos(0)}>
-        <div className="cols" role="tablist" aria-label="LUT looks">
-          {LOOKS.map(([n], i) => (
-            <button
-              key={n}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-label={n}
-              className={i === active ? "on" : undefined}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
-            />
-          ))}
-        </div>
+      <div className="strip" role="tablist" aria-label="LUT looks" {...aos(0)}>
+        {LOOKS.map(([name, desc], i) => (
+          <button
+            key={name}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            className={i === active ? "panel on" : "panel"}
+            onClick={() => setActive(i)}
+          >
+            <img src={`/presets/${name.toLowerCase()}.jpg`} alt={`Photo graded with ${name}`} loading="lazy" />
+            <span className="tab">{name}</span>
+            <span className="cap">
+              <span className="name">{name}</span>
+              <span className="desc">{desc}</span>
+            </span>
+          </button>
+        ))}
       </div>
 
-      <div className="look" aria-live="polite" {...aos(1)}>
-        <span className="name">{name}</span>
-        <span className="desc">{desc}</span>
-      </div>
-
-      <div className="tickets" {...aos(2)}>
+      <div className="tickets" {...aos(1)}>
         <a className="tk" href={`${STORE}/l/perfecto`} target="_blank" rel="noreferrer">
           <div>
-            <span className="price">₹999</span>
+            <span className="price">{PRICE.one}</span>
             <small>Perfecto only · 1 LUT</small>
           </div>
           <span className="btn">Get it</span>
         </a>
         <a className="tk best" href={`${STORE}/l/everything-pack`} target="_blank" rel="noreferrer">
           <div>
-            <span className="price">₹1,799</span>
-            <small>All 5 looks · less than 2 Perfectos</small>
+            <span className="price">{PRICE.pack}</span>
+            <small>All 5 looks · {PRICE.perLook} a look</small>
           </div>
           <span className="btn">Get the pack →</span>
         </a>
@@ -93,62 +94,87 @@ const Shop = () => {
 const Section = styled.section`
   padding: 4rem 0 8rem;
 
-  /* Look explorer: the pack cover, split into its 5 strips */
-  .viewer {
-    position: relative;
-    aspect-ratio: 1005 / 565;
-    border-radius: 2.4rem;
-    overflow: hidden;
-    background: center / cover no-repeat;
+  /* Accordion of 5 photos: the open one takes most of the width */
+  .strip {
+    display: flex;
+    gap: 0.8rem;
+    height: 52rem;
   }
-  .cols {
+  .panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .panel.on {
+    flex-grow: 6;
+    cursor: default;
+  }
+  .panel img {
     position: absolute;
     inset: 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+    transition: filter 0.4s, transform 0.6s;
   }
-  .cols button {
-    cursor: pointer;
-    transition: background 0.25s, box-shadow 0.25s;
+  .panel:hover img {
+    filter: brightness(0.85);
   }
-  .viewer:hover .cols button {
-    background: rgba(5, 8, 15, 0.62);
+  .panel.on img {
+    filter: none;
   }
-  .viewer .cols button.on {
-    background: transparent;
-    box-shadow: inset 0 0 0 2px #2dd4bf;
-  }
-  .cols button:focus-visible {
-    outline: none;
-    box-shadow: inset 0 0 0 3px #2dd4bf;
+  .panel:focus-visible {
+    outline: 3px solid #2dd4bf;
+    outline-offset: 2px;
   }
 
-  .look {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.6rem;
-    padding: 2rem 0.4rem 2.4rem;
-    border-bottom: 1px solid #e2e8f0;
+  /* Closed: vertical name. Open: name and description at the bottom. */
+  .tab {
+    position: absolute;
+    left: 50%;
+    bottom: 2rem;
+    transform: translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: opacity 0.3s;
   }
-  .dark & .look {
-    border-color: rgba(255, 255, 255, 0.08);
+  .panel.on .tab {
+    opacity: 0;
+  }
+  .cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 6rem 2.4rem 2.4rem;
+    text-align: left;
+    background: linear-gradient(to top, rgba(5, 8, 15, 0.85), transparent);
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .panel.on .cap {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
   }
   .name {
     font: italic 400 3.6rem/1 Georgia, "Times New Roman", serif;
-    color: #0f172a;
-  }
-  .dark & .name {
-    color: #f8fafc;
+    color: #fff;
   }
   .desc {
-    max-width: 60%;
-    text-align: right;
-    font-size: 1.6rem;
-    color: #64748b;
-  }
-  .dark & .desc {
-    color: #94a3b8;
+    font-size: 1.5rem;
+    color: #e2e8f0;
   }
 
   /* Buy tickets */
@@ -239,26 +265,30 @@ const Section = styled.section`
   }
 
   @media (max-width: 640px) {
-    .viewer {
-      border-radius: 1.6rem;
+    .strip {
+      height: 42rem;
+      gap: 0.5rem;
     }
-    .look {
-      flex-direction: column;
-      gap: 0.8rem;
+    .panel {
+      border-radius: 1.4rem;
+    }
+    .cap {
+      padding: 4rem 1.6rem 1.6rem;
     }
     .name {
-      font-size: 3rem;
+      font-size: 2.8rem;
     }
     .desc {
-      max-width: none;
-      text-align: left;
+      font-size: 1.3rem;
     }
     .tickets {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cols button,
+    .panel,
+    .panel img,
+    .cap,
     .tk {
       transition: none;
     }
