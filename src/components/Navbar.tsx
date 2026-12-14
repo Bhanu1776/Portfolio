@@ -127,6 +127,17 @@ const Navbar = () => {
             >
               <NavLinks>Blog</NavLinks>
             </Link>
+            <Link
+              to="Presets"
+              spy={true}
+              hashSpy={true}
+              isDynamic={true}
+              smooth={true}
+              offset={-200}
+              duration={400}
+            >
+              <NavLinks>Presets</NavLinks>
+            </Link>
           </nav>
 
           <ButtonDiv>
@@ -308,6 +319,24 @@ const Navbar = () => {
                 >
                   <span className="text-2xl hover:text-teal-400 dark:hover:text-teal-500 cursor-pointer">
                     Blog
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="Presets"
+                  spy={true}
+                  hashSpy={true}
+                  isDynamic={true}
+                  smooth={true}
+                  offset={-200}
+                  duration={400}
+                  onClick={() => {
+                    setOpenMenu(false);
+                  }}
+                >
+                  <span className="text-2xl hover:text-teal-400 dark:hover:text-teal-500 cursor-pointer">
+                    Presets
                   </span>
                 </Link>
               </li>

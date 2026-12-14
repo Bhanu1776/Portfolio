@@ -5,6 +5,7 @@ import About from "./components/About";
 import { Project } from "./components/Project";
 import Work from "./components/Work";
 import Blog from "./components/Blog";
+import Shop from "./components/Shop";
 import Footer from "./components/Footer";
 import SEO from "./components/SEO";
 import PerformanceMonitor from "./components/PerformanceMonitor";
@@ -46,6 +47,7 @@ const App = () => {
           <Project />
           <Work />
           <Blog />
+          <Shop />
           <Footer />
         </MainDiv>
       </div>
