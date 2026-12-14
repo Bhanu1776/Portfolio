@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styled from "styled-components";
 
 const STORE = "https://sunkabhanu.gumroad.com";
@@ -22,6 +22,14 @@ const PRICE = IN_INDIA
 const Shop = () => {
   // A click only opens a look wide. Buying happens on the two tickets.
   const [active, setActive] = useState(2);
+  // Auto-advance every 4s until the visitor clicks a look; never with reduced motion.
+  const [auto, setAuto] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  useEffect(() => {
+    if (!auto) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % LOOKS.length), 4000);
+    return () => clearInterval(id);
+  }, [auto]);
 
   const aos = (i: number) => ({
     "data-aos": "fade-up",
@@ -52,7 +60,10 @@ const Shop = () => {
             role="tab"
             aria-selected={i === active}
             className={i === active ? "panel on" : "panel"}
-            onClick={() => setActive(i)}
+            onClick={() => {
+              setAuto(false);
+              setActive(i);
+            }}
           >
             <img
               src={`/presets/${name.toLowerCase()}.jpg`}
