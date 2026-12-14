@@ -56,14 +56,7 @@ const Hero = () => {
       {/* //* Content with Image */}
       <main>
         <header className="grid items-center grid-cols-1  text-center md:mt-24 md:text-left md:grid-cols-6">
-          <LeftH1
-            data-aos="fade-right"
-            data-aos-duration="1000"
-            data-aos-easing="ease"
-            data-aos-mirror="true"
-            data-aos-once="false"
-            className="hero-gradient"
-          >
+          <LeftH1 className="hero-gradient">
             <span className="hero-gradient">Hello! </span>
             <span className="hero-gradient">I'm </span>
             <span className="text-teal-500 dark:text-teal-400 dark:!text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-teal-400 dark:via-teal-400 dark:to-teal-900">
@@ -86,8 +79,6 @@ const Hero = () => {
                 alt="Bhanu Sunka - Full Stack Developer and Startup MVP Architect professional headshot"
                 src="https://ik.imagekit.io/bhanu1776/Portfolio/hero.jpg?updatedAt=1747211436589"
                 className="col-span-1 rounded-full"
-                data-aos="fade-left"
-                data-aos-easing="ease-in-sine"
                 loading="lazy"
                 width="160"
                 height="160"
@@ -97,7 +88,7 @@ const Hero = () => {
         </header>
 
         {/* //* Bottom Buttons */}
-        <BtnDiv data-aos="fade-right" data-aos-duration="1000">
+        <BtnDiv>
           <Link
             to="Footer"
             spy={true}
