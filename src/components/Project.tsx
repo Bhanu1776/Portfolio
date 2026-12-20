@@ -110,9 +110,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/CaseCanvas.png"
               className="!ml-0 !max-w-[100%] !max-h-[100%] !p-12"
-              data-aos="fade-right"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
@@ -205,9 +202,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/Communisafe.png?updatedAt=1712046890905"
               className="!-ml-4 md:!-ml-16 !max-w-[110%] !max-h-[110%] !p-12"
-              data-aos="fade-left"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
@@ -302,9 +296,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/NextNpm.png?updatedAt=1687549768580"
               className="!ml-0 !max-w-[100%] !max-h-[100%] !p-12"
-              data-aos="fade-right"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
@@ -401,9 +392,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/Jellyfish-x-retro.png?updatedAt=1679832380911"
               className="!ml-0 !max-w-[100%] !max-h-[100%] !p-12"
-              data-aos="fade-left"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
@@ -501,9 +489,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/Freelansters.png?updatedAt=1712079780389"
               className="!ml-0 !max-w-[100%] !max-h-[100%] !p-12"
-              data-aos="fade-right"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
@@ -527,9 +512,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/YoutubeExtended.png?updatedAt=1712046917376"
               className="!-ml-4 md:!-ml-16 !max-w-[110%] !max-h-[110%] !p-12"
-              data-aos="fade-right"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
@@ -669,9 +651,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/Venue.png?updatedAt=1679832379601"
               className="!ml-0 !max-w-[100%] !max-h-[100%] !p-12"
-              data-aos="fade-left"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
@@ -739,9 +718,6 @@ const Project = () => {
               data-nimg="intrinsic"
               srcSet="https://ik.imagekit.io/bhanu1776/Portfolio/Hotel.png?updatedAt=1679832380233"
               className="!m-0 !max-w-[100%] !max-h-[100%] !p-12"
-              data-aos="fade-left"
-              data-aos-offset="400"
-              data-aos-duration="500"
               loading="lazy"
             />
           </Span1>
